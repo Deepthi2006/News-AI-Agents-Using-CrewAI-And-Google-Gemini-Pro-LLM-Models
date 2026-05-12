@@ -12,7 +12,16 @@ crew =  Crew(
     memory=True,    
 )
 
-#starting the task execution process with enhanced feedback
- 
-result=crew.kickoff(inputs={'topic':'AI in heathcare'})
-print(result)
+# Starting the task execution process with enhanced feedback
+try:
+    result = crew.kickoff(inputs={"topic": "AI in healthcare"})
+    print(result)
+except Exception as exc:
+    message = str(exc)
+    if "429" in message or "RESOURCE_EXHAUSTED" in message or "quota" in message.lower():
+        print(
+            "Gemini API quota exceeded (HTTP 429). "
+            "Update your Google AI quota/billing, wait for quota reset, or use another model/key."
+        )
+    else:
+        print(f"Crew execution failed: {message}")

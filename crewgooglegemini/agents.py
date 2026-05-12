@@ -8,7 +8,7 @@ load_dotenv()
 
 # Initialize Gemini model using CrewAI's LLM wrapper
 llm = LLM(
-   model="gemini/gemini-2.0-flash",
+    model="gemini/gemini-2.0-flash",
     api_key=os.getenv("GOOGLE_API_KEY"),
     temperature=0.5
 )
