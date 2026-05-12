@@ -1,0 +1,3 @@
+crewai
+load_dotenv
+langchain_google_genai  # Google GenAI integration for LangChain
